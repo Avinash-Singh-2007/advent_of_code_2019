@@ -39,6 +39,4 @@ const noOfValidPass = (start, end) => {
     return count;
 };
 
-console.log(getFrequency("1111222"));
-
 console.log(noOfValidPass(136818, 685979));
