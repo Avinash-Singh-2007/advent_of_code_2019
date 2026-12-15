@@ -11,6 +11,6 @@ J)K
 K)L`;
 
 const inputArr = input.split("\n");
-console.log(inputArr);
+console.log(formattedInput);
 
 const totalNoOfOrbit = (inputArr) => {};
