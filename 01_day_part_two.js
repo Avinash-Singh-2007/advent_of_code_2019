@@ -112,5 +112,5 @@ const fuelRequired = (mass) => {
 const fuels = massArr.map(fuelRequired);
 // console.dir(fuels, { maxArrayLength: null, depth: null });
 
-const totalFuel = fuels.reduce((fuel, acc) => fuel + acc, 0);
+const totalFuel = fuels.reduce((acc, fuel) => fuel + acc, 0);
 console.log(totalFuel);
