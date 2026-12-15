@@ -99,8 +99,8 @@ const input = `144358
 63914
 54664`;
 
-const inputArr = input.split("\n");
-const massArr = inputArr.map(Number);
+const formattedInput = input.split("\n");
+const massArr = formattedInput.map(Number);
 
 const fuelRequired = (mass) => Math.floor(mass / 3) - 2;
 const fuels = massArr.map(fuelRequired);
