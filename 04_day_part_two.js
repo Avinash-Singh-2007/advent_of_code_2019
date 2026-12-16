@@ -2,8 +2,7 @@ const getFrequency = (str) => {
     const freq = {};
     for (let i = 0; i < str.length; i++) {
         const key = str[i];
-        if (key in freq) freq[key]++;
-        else freq[key] = 1;
+        freq[key] = (freq[key] && freq[key] + 1) || 1;
     }
 
     return freq;

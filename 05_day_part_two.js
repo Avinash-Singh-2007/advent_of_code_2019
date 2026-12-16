@@ -1,4 +1,4 @@
-const getMode = (value, start, end) =>
+const getInput = (value, start, end) =>
     Number(String(value).split("").slice(start, end).join(""));
 
 const getParameters = (arr, index) => arr.slice(index + 1, index + 4);
@@ -7,8 +7,8 @@ const ADD = (machine) => {
     const { memory } = machine;
     const [p1, p2, p3] = getParameters(memory, machine.ip);
 
-    const operand1 = getMode(memory[machine.ip], -3, -2) ? p1 : memory[p1];
-    const operand2 = getMode(memory[machine.ip], -4, -3) ? p2 : memory[p2];
+    const operand1 = getInput(memory[machine.ip], -3, -2) ? p1 : memory[p1];
+    const operand2 = getInput(memory[machine.ip], -4, -3) ? p2 : memory[p2];
 
     memory[p3] = operand1 + operand2;
     machine.ip += 4;
@@ -20,8 +20,8 @@ const MUL = (machine) => {
     const { memory } = machine;
     const [p1, p2, p3] = getParameters(memory, machine.ip);
 
-    const operand1 = getMode(memory[machine.ip], -3, -2) ? p1 : memory[p1];
-    const operand2 = getMode(memory[machine.ip], -4, -3) ? p2 : memory[p2];
+    const operand1 = getInput(memory[machine.ip], -3, -2) ? p1 : memory[p1];
+    const operand2 = getInput(memory[machine.ip], -4, -3) ? p2 : memory[p2];
 
     memory[p3] = operand1 * operand2;
     machine.ip += 4;
@@ -45,11 +45,11 @@ const STR = (machine) => {
     return machine;
 };
 
-const LOG = (machine) => {
+const OUT = (machine) => {
     const { memory } = machine;
     const [p1] = getParameters(memory, machine.ip);
 
-    const operand1 = getMode(memory[machine.ip], -3, -2) ? p1 : memory[p1];
+    const operand1 = getInput(memory[machine.ip], -3, -2) ? p1 : memory[p1];
     console.log(operand1);
     machine.ip += 2;
 
@@ -59,8 +59,8 @@ const LOG = (machine) => {
 const JIT = (machine) => {
     const { memory } = machine;
     const [p1, p2] = getParameters(memory, machine.ip);
-    const operand1 = getMode(memory[machine.ip], -3, -2) ? p1 : memory[p1];
-    const operand2 = getMode(memory[machine.ip], -4, -3) ? p2 : memory[p2];
+    const operand1 = getInput(memory[machine.ip], -3, -2) ? p1 : memory[p1];
+    const operand2 = getInput(memory[machine.ip], -4, -3) ? p2 : memory[p2];
 
     machine.ip = operand1 !== 0 ? operand2 : machine.ip + 3;
 
@@ -70,8 +70,8 @@ const JIT = (machine) => {
 const JIF = (machine) => {
     const { memory } = machine;
     const [p1, p2] = getParameters(memory, machine.ip);
-    const operand1 = getMode(memory[machine.ip], -3, -2) ? p1 : memory[p1];
-    const operand2 = getMode(memory[machine.ip], -4, -3) ? p2 : memory[p2];
+    const operand1 = getInput(memory[machine.ip], -3, -2) ? p1 : memory[p1];
+    const operand2 = getInput(memory[machine.ip], -4, -3) ? p2 : memory[p2];
 
     machine.ip = operand1 === 0 ? operand2 : machine.ip + 3;
 
@@ -81,8 +81,8 @@ const JIF = (machine) => {
 const JIL = (machine) => {
     const { memory } = machine;
     const [p1, p2, p3] = getParameters(memory, machine.ip);
-    const operand1 = getMode(memory[machine.ip], -3, -2) ? p1 : memory[p1];
-    const operand2 = getMode(memory[machine.ip], -4, -3) ? p2 : memory[p2];
+    const operand1 = getInput(memory[machine.ip], -3, -2) ? p1 : memory[p1];
+    const operand2 = getInput(memory[machine.ip], -4, -3) ? p2 : memory[p2];
 
     memory[p3] = operand1 < operand2 ? 1 : 0;
     machine.ip += 4;
@@ -93,8 +93,8 @@ const JIL = (machine) => {
 const JIE = (machine) => {
     const { memory } = machine;
     const [p1, p2, p3] = getParameters(memory, machine.ip);
-    const operand1 = getMode(memory[machine.ip], -3, -2) ? p1 : memory[p1];
-    const operand2 = getMode(memory[machine.ip], -4, -3) ? p2 : memory[p2];
+    const operand1 = getInput(memory[machine.ip], -3, -2) ? p1 : memory[p1];
+    const operand2 = getInput(memory[machine.ip], -4, -3) ? p2 : memory[p2];
 
     memory[p3] = operand1 === operand2 ? 1 : 0;
     machine.ip += 4;
@@ -107,7 +107,7 @@ const handleInstruction = (machine) => {
         1: ADD,
         2: MUL,
         3: STR,
-        4: LOG,
+        4: OUT,
         5: JIT,
         6: JIF,
         7: JIL,
@@ -115,7 +115,7 @@ const handleInstruction = (machine) => {
         99: HLT,
     };
 
-    const opcode = getMode(machine.memory[machine.ip], -2);
+    const opcode = getInput(machine.memory[machine.ip], -2);
     if (opcode in instructions) return instructions[opcode](machine);
 
     machine.isHalted = true;
